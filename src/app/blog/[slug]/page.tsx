@@ -116,7 +116,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <p className="mt-2 text-sm text-soft">{post.thumbnailCredit}</p>
           )}
           {post.result && (
-            <p className="mt-6 flex items-baseline justify-between gap-4 border-y-2 border-won py-3">
+            <p className="mt-6 flex items-baseline justify-between gap-4 bg-won-tint px-4 py-3">
               <span>{post.resultLabel ?? '결과'}</span>
               <span className="text-right text-xl font-bold text-won tabular-nums">
                 {post.result}
