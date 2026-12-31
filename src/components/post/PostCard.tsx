@@ -33,7 +33,7 @@ export default function PostCard({ post }: PostCardProps) {
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
-              <span className="text-blue-300 text-4xl">🍳</span>
+              <span className="text-blue-300 text-4xl">📝</span>
             </div>
           )}
         </div>

@@ -1,22 +1,32 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { getPublishedPosts } from '@/lib/posts';
 import PostCard from '@/components/post/PostCard';
-import { SITE_CONFIG, POSTS_PER_PAGE } from '@/constants/site';
+import { CATEGORIES, SITE_CONFIG, POSTS_PER_PAGE } from '@/constants/site';
 
 export const metadata: Metadata = {
   title: '블로그',
-  description: `${SITE_CONFIG.name}의 모든 요리 레시피를 확인해 보세요.`,
+  description: `${SITE_CONFIG.name}의 모든 글을 주제별로 확인해 보세요.`,
 };
 
 interface BlogPageProps {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; category?: string }>;
 }
 
 async function BlogContent({ searchParams }: BlogPageProps) {
   const params = await searchParams;
   const currentPage = Math.max(1, Number(params.page) || 1);
-  const allPosts = getPublishedPosts();
+  const activeCategory = CATEGORIES.find((category) => category === params.category);
+  const allPosts = getPublishedPosts().filter(
+    (post) => !activeCategory || post.category === activeCategory
+  );
+  const pageHref = (page: number) =>
+    `/blog?${activeCategory ? `category=${encodeURIComponent(activeCategory)}&` : ''}page=${page}`;
+  const chipClass = (active: boolean) =>
+    `px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+      active ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'
+    }`;
   const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = allPosts.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
@@ -27,8 +37,22 @@ async function BlogContent({ searchParams }: BlogPageProps) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
       {/* 페이지 헤더 */}
       <section className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">블로그</h1>
-        <p className="text-gray-500">총 {allPosts.length}개의 레시피가 있습니다.</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">{activeCategory ?? '전체 글'}</h1>
+        <p className="text-gray-500">총 {allPosts.length}개의 글이 있습니다.</p>
+        <nav className="mt-5 flex flex-wrap gap-2" aria-label="주제">
+          <Link href="/blog" className={chipClass(!activeCategory)}>
+            전체
+          </Link>
+          {CATEGORIES.map((category) => (
+            <Link
+              key={category}
+              href={`/blog?category=${encodeURIComponent(category)}`}
+              className={chipClass(category === activeCategory)}
+            >
+              {category}
+            </Link>
+          ))}
+        </nav>
       </section>
 
       {/* 포스트 목록 */}
@@ -53,7 +77,7 @@ async function BlogContent({ searchParams }: BlogPageProps) {
           {/* 이전 페이지 */}
           {currentPage > 1 && (
             <a
-              href={`/blog?page=${currentPage - 1}`}
+              href={pageHref(currentPage - 1)}
               className="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors text-sm font-medium"
             >
               ← 이전
@@ -64,7 +88,7 @@ async function BlogContent({ searchParams }: BlogPageProps) {
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <a
               key={page}
-              href={`/blog?page=${page}`}
+              href={pageHref(page)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 page === currentPage
                   ? 'bg-blue-600 text-white'
@@ -78,7 +102,7 @@ async function BlogContent({ searchParams }: BlogPageProps) {
           {/* 다음 페이지 */}
           {currentPage < totalPages && (
             <a
-              href={`/blog?page=${currentPage + 1}`}
+              href={pageHref(currentPage + 1)}
               className="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-blue-600 transition-colors text-sm font-medium"
             >
               다음 →

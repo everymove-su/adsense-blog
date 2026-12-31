@@ -6,7 +6,7 @@
  *   npx tsx scripts/new-post.ts "포스트 제목" "slug-name"
  *
  * 예시:
- *   npx tsx scripts/new-post.ts "김치찌개 레시피 초보도 쉽게" "kimchi-jjigae-recipe"
+ *   npx tsx scripts/new-post.ts "여의도 주차비 아끼는 방법" "yeouido-parking"
  */
 
 import fs from 'fs';
@@ -44,9 +44,9 @@ thumbnail: "/images/posts/${slug}/thumbnail.webp"
 thumbnailAlt: "${title} 이미지"
 thumbnailCredit: "Photo by photographer on Pixabay"
 keywords: ["키워드1", "키워드2", "키워드3", "키워드4"]
-category: "생활정보"
+category: "외출 꿀팁"
 tags: ["태그1", "태그2", "태그3"]
-author: "블로그 운영자"
+author: "데일리로그팁"
 ---
 
 <!-- 본문 목표: 공백 포함 1,500~1,800자 -->
@@ -92,7 +92,7 @@ function main() {
 
   if (args.length < 2) {
     console.error('사용법: npx tsx scripts/new-post.ts "포스트 제목" "slug-name"');
-    console.error('예시: npx tsx scripts/new-post.ts "김치찌개 레시피" "kimchi-jjigae-recipe"');
+    console.error('예시: npx tsx scripts/new-post.ts "여의도 주차비 아끼는 방법" "yeouido-parking"');
     process.exit(1);
   }
 

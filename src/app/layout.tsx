@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
-  keywords: ['요리', '레시피', '음식', '요리법', '한국 요리', '홈쿡'],
+  keywords: ['가족여행', '주차 꿀팁', '고정비 줄이기', 'AI 활용', '직장인 자격증', '생활비 절약'],
   verification: {
     google: '5NRuRnuT9IeulPm_Csf8s6HbOuiwbI3gxYJ4wPk35dc',
   },

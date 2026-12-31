@@ -165,7 +165,7 @@ export default async function PostPage({ params }: PostPageProps) {
         {/* 관련 포스트 */}
         {relatedPosts.length > 0 && (
           <section className="mt-16">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">관련 레시피</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">같이 보면 좋은 글</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {relatedPosts.map((relatedPost) => (
                 <PostCard key={relatedPost.slug} post={relatedPost} />

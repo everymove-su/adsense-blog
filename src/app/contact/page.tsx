@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/constants/site';
 
 export const metadata: Metadata = {
   title: '문의하기',
-  description: `${SITE_CONFIG.name}에 문의사항이 있으시면 이메일로 연락해 주세요. 레시피 제안, 오류 신고, 광고 문의 등을 받고 있습니다.`,
+  description: `${SITE_CONFIG.name}에 문의사항이 있으시면 이메일로 연락해 주세요. 주제 제안, 오류 신고, 광고 문의 등을 받고 있습니다.`,
 };
 
 export default function ContactPage() {
@@ -48,8 +48,8 @@ export default function ContactPage() {
         </h2>
         <ul className="space-y-3">
           {[
-            { title: '레시피 제안', desc: '소개해 드렸으면 하는 레시피가 있으신가요? 알려 주세요.' },
-            { title: '오류 신고', desc: '레시피 내용 중 잘못된 부분이 있다면 알려 주시면 바로 수정하겠습니다.' },
+            { title: '주제 제안', desc: '다뤄 줬으면 하는 주제가 있으신가요? 알려 주세요.' },
+            { title: '오류 신고', desc: '글 내용 중 잘못되었거나 바뀐 정보가 있다면 알려 주시면 바로 수정하겠습니다.' },
             { title: '저작권 문의', desc: '콘텐츠 사용 및 저작권 관련 문의는 이메일로 해주세요.' },
             { title: '광고 및 협업 문의', desc: '광고, 협찬, 콜라보레이션 관련 문의도 환영합니다.' },
           ].map((item) => (
