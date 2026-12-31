@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { format } from 'date-fns';
-import { ko } from 'date-fns/locale';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
@@ -10,7 +10,7 @@ import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/posts';
 import { SITE_CONFIG } from '@/constants/site';
 import AdSenseUnit from '@/components/ads/AdSenseUnit';
 import JsonLd from '@/components/seo/JsonLd';
-import PostCard from '@/components/post/PostCard';
+import PostRow from '@/components/post/PostRow';
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;
@@ -76,71 +76,56 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const relatedPosts = getRelatedPosts(slug, 3);
 
-  const formattedDate = format(new Date(post.publishAt), 'yyyy년 M월 d일', {
-    locale: ko,
-  });
+  const formattedDate = format(new Date(post.publishAt), 'yyyy년 M월 d일');
 
   return (
     <>
       <JsonLd post={post} />
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        {/* 포스트 헤더 */}
-        <header className="mb-8">
-          {/* 카테고리 배지 */}
-          <span className="inline-block px-3 py-1 bg-blue-50 text-blue-600 text-sm font-medium rounded-full mb-4">
+      <article className="mx-auto max-w-3xl px-5 pt-8 sm:pt-12">
+        <header>
+          <Link
+            href={`/blog?category=${encodeURIComponent(post.category)}`}
+            className="font-medium text-won underline-offset-4 hover:underline"
+          >
             {post.category}
-          </span>
-
-          {/* 제목 */}
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4">
+          </Link>
+          <h1 className="mt-2 text-[1.75rem] font-bold leading-[1.35] tracking-[-0.025em] sm:text-4xl sm:leading-[1.3]">
             {post.title}
           </h1>
-
-          {/* 메타 정보 */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-6">
+          <p className="mt-3 text-sm text-soft">
             <time dateTime={post.publishAt}>{formattedDate}</time>
-            {post.readingTime && <span>약 {post.readingTime}분 소요</span>}
-            <span>작성: {post.author}</span>
-          </div>
+            {post.updatedAt && (
+              <span>, {format(new Date(post.updatedAt), 'yyyy년 M월 d일')} 수정</span>
+            )}
+          </p>
 
-          {/* 태그 */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-
-          {/* 대표 이미지 */}
           {post.thumbnail && (
-            <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-gray-100 mb-2">
+            <div className="relative mt-6 aspect-[3/2]">
               <Image
                 src={post.thumbnail}
                 alt={post.thumbnailAlt || post.title}
                 fill
+                preload
                 className="object-cover"
-                priority
-                sizes="(max-width: 896px) 100vw, 896px"
+                sizes="(max-width: 768px) 100vw, 728px"
               />
             </div>
           )}
           {post.thumbnailCredit && (
-            <p className="text-xs text-gray-400 text-right mb-6">{post.thumbnailCredit}</p>
+            <p className="mt-2 text-sm text-soft">{post.thumbnailCredit}</p>
+          )}
+          {post.result && (
+            <p className="mt-6 flex items-baseline justify-between gap-4 border-y-2 border-won py-3">
+              <span>{post.resultLabel ?? '결과'}</span>
+              <span className="text-right text-xl font-bold text-won tabular-nums">
+                {post.result}
+              </span>
+            </p>
           )}
         </header>
 
-        {/* 광고 - 상단 */}
-        <div className="mb-10">
-          <AdSenseUnit position="TOP" />
-        </div>
-
-        {/* MDX 본문 */}
-        <div className="prose max-w-none">
+        <div className="prose mt-8">
           <MDXRemote
             source={post.content}
             options={{
@@ -152,25 +137,16 @@ export default async function PostPage({ params }: PostPageProps) {
           />
         </div>
 
-        {/* 광고 - 중간 */}
-        <div className="my-10">
-          <AdSenseUnit position="MIDDLE" />
-        </div>
+        <AdSenseUnit position="BOTTOM" className="mt-12" />
 
-        {/* 광고 - 하단 */}
-        <div className="mt-10">
-          <AdSenseUnit position="BOTTOM" />
-        </div>
-
-        {/* 관련 포스트 */}
         {relatedPosts.length > 0 && (
           <section className="mt-16">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">같이 보면 좋은 글</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <h2 className="border-b-2 border-won pb-3 text-xl font-bold">같이 보면 좋은 글</h2>
+            <ul>
               {relatedPosts.map((relatedPost) => (
-                <PostCard key={relatedPost.slug} post={relatedPost} />
+                <PostRow key={relatedPost.slug} post={relatedPost} />
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </article>

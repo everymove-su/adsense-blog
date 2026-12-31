@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import AdSenseUnit from '@/components/ads/AdSenseUnit';
 import { CATEGORIES, SITE_CONFIG } from '@/constants/site';
 
 export const metadata: Metadata = {
@@ -36,53 +35,49 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-3xl mx-auto px-5 pt-8">
       {/* 페이지 헤더 */}
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">블로그 소개</h1>
-        <p className="text-gray-500 text-lg">
+        <h1 className="text-3xl font-bold text-ink mb-3">블로그 소개</h1>
+        <p className="text-soft text-lg">
           {SITE_CONFIG.name}에 오신 것을 환영합니다.
         </p>
       </header>
 
-      {/* 광고 */}
-      <div className="mb-10">
-        <AdSenseUnit position="TOP" />
-      </div>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-gray-100">
+        <h2 className="text-2xl font-bold text-ink mb-4 pb-2 border-b-2 border-won">
           어떤 블로그인가요?
         </h2>
-        <p className="text-gray-700 leading-relaxed">
+        <p className="text-ink leading-relaxed">
           아이를 키우며 회사에 다니다 보니 시간도 돈도 늘 빠듯합니다. 그래서 조금이라도 아낄 수
           있는 방법을 찾아 직접 해보고, 같은 고민을 하는 분들이 덜 헤매도록 정리하고 있습니다.
         </p>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-gray-100">
+        <h2 className="text-2xl font-bold text-ink mb-4 pb-2 border-b-2 border-won">
           다루는 주제
         </h2>
-        <ul className="space-y-4">
+        <ul className="-mt-4">
           {CATEGORIES.map((category) => (
-            <li key={category} className="p-4 bg-gray-50 rounded-lg">
-              <strong className="text-gray-900 block mb-1">{category}</strong>
-              <p className="text-gray-600 text-sm leading-relaxed">{CATEGORY_INTRO[category]}</p>
+            <li key={category} className="border-b border-rule py-4">
+              <strong className="text-ink block mb-1">{category}</strong>
+              <p className="text-soft text-sm leading-relaxed">{CATEGORY_INTRO[category]}</p>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-gray-100">
+        <h2 className="text-2xl font-bold text-ink mb-4 pb-2 border-b-2 border-won">
           운영 원칙
         </h2>
-        <ul className="space-y-4">
+        <ul className="-mt-4">
           {PRINCIPLES.map(({ title, desc }) => (
-            <li key={title} className="p-4 bg-gray-50 rounded-lg">
-              <strong className="text-gray-900 block mb-1">{title}</strong>
-              <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+            <li key={title} className="border-b border-rule py-4">
+              <strong className="text-ink block mb-1">{title}</strong>
+              <p className="text-soft text-sm leading-relaxed">{desc}</p>
             </li>
           ))}
         </ul>
@@ -90,24 +85,20 @@ export default function AboutPage() {
 
       {/* 연락처 */}
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-gray-100">
+        <h2 className="text-2xl font-bold text-ink mb-4 pb-2 border-b-2 border-won">
           연락처
         </h2>
-        <p className="text-gray-700 leading-relaxed">
+        <p className="text-ink leading-relaxed">
           글에 대한 질문, 수정 제안, 기타 문의는 이메일로 편하게 연락 주세요.{' '}
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="text-blue-600 hover:text-blue-700 underline"
+            className="text-won hover:text-won-deep underline"
           >
             {SITE_CONFIG.email}
           </a>
         </p>
       </section>
 
-      {/* 광고 - 하단 */}
-      <div className="mt-10">
-        <AdSenseUnit position="BOTTOM" />
-      </div>
     </div>
   );
 }

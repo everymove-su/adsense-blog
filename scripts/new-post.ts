@@ -44,6 +44,8 @@ thumbnail: "/images/posts/${slug}/thumbnail.webp"
 thumbnailAlt: "${title} 이미지"
 thumbnailCredit: "Photo by photographer on Pixabay"
 keywords: ["키워드1", "키워드2", "키워드3", "키워드4"]
+resultLabel: "아낀 돈"
+result: "0원"
 category: "외출 꿀팁"
 tags: ["태그1", "태그2", "태그3"]
 author: "데일리로그팁"
@@ -52,7 +54,7 @@ author: "데일리로그팁"
 <!-- 본문 목표: 공백 포함 1,500~1,800자 -->
 <!-- 현재 작성 글자 수를 확인하려면: npx tsx scripts/count-chars.ts [파일경로] -->
 
-# ${title}
+<!-- 제목은 화면에 자동으로 나오므로 본문에는 # 제목을 쓰지 않습니다 -->
 
 <!-- H1 아래 도입부: 100~150자 목표 -->
 [포스트 도입부를 작성해 주세요. 독자가 이 글을 왜 읽어야 하는지, 무엇을 얻을 수 있는지 간략히 안내합니다.]
