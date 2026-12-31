@@ -1,17 +1,12 @@
 import type { Metadata } from 'next';
-import { Noto_Sans_KR } from 'next/font/google';
 import Script from 'next/script';
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/500.css';
+import '@fontsource/ibm-plex-sans-kr/700.css';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { SITE_CONFIG } from '@/constants/site';
-
-const notoSansKR = Noto_Sans_KR({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-noto-sans-kr',
-  display: 'swap',
-});
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
@@ -23,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
-  keywords: ['요리', '레시피', '음식', '요리법', '한국 요리', '홈쿡'],
+  keywords: ['가족여행', '주차 꿀팁', '고정비 줄이기', 'AI 활용', '직장인 자격증', '생활비 절약'],
   verification: {
     google: '5NRuRnuT9IeulPm_Csf8s6HbOuiwbI3gxYJ4wPk35dc',
   },
@@ -59,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${notoSansKR.variable} h-full`}>
+    <html lang="ko" className="h-full">
       <head>
         {/* Google AdSense */}
         {ADSENSE_CLIENT_ID && (
@@ -71,7 +66,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="min-h-full flex flex-col antialiased font-[var(--font-noto-sans-kr)]">
+      <body className="min-h-full flex flex-col antialiased">
         {/* Google Analytics 4 */}
         {GA_MEASUREMENT_ID && (
           <>

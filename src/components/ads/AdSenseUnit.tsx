@@ -26,11 +26,7 @@ export default function AdSenseUnit({ position, className = '' }: AdSenseUnitPro
   }, []);
 
   if (!ADSENSE_CLIENT_ID || ADSENSE_CLIENT_ID === 'ca-pub-0000000000000000') {
-    return (
-      <div className={`w-full bg-gray-100 border border-dashed border-gray-300 rounded-lg flex items-center justify-center py-8 ${className}`}>
-        <span className="text-gray-400 text-sm">광고 영역 ({position})</span>
-      </div>
-    );
+    return null;
   }
 
   return (

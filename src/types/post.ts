@@ -14,6 +14,10 @@ export interface PostFrontmatter {
   category: string;
   tags: string[];
   author: string;
+  /** 글의 결론이 되는 숫자. 예: resultLabel "낸 주차비", result "0원" */
+  resultLabel?: string;
+  result?: string;
+  updatedAt?: string;
   readingTime?: number;
   wordCount?: number;
 }
